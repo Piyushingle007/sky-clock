@@ -1,0 +1,323 @@
+/* ==========================================================================
+   SkyClock — Animations: Rolling Clock, Icons, Ripples, Skeletons, Transitions
+   Respects data-anim="off" | "low" | "full" and prefers-reduced-motion
+   ========================================================================== */
+
+/* ---------- Rolling Clock Digits ---------- */
+.digit-slot {
+  position: relative;
+  display: inline-block;
+  height: 1.08em;
+  width: 0.62em;
+  overflow: hidden;
+  vertical-align: baseline;
+  text-align: center;
+}
+
+.digit-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transform: translateY(0);
+}
+
+.digit-track.is-rolling {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(-1.08em);
+}
+
+.digit-char {
+  display: block;
+  height: 1.08em;
+  line-height: 1.08em;
+}
+
+.clock-colon {
+  display: inline-block;
+  width: 0.32em;
+  text-align: center;
+  line-height: 1.08em;
+  animation: colonPulse 2s ease-in-out infinite;
+}
+
+@keyframes colonPulse {
+  0%, 45%, 100% { opacity: 1; }
+  50%, 92% { opacity: 0.42; }
+}
+
+/* ---------- Material Ink Ripple ---------- */
+.ripple-ink {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ripple-color);
+  transform: scale(0);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: rippleExpand 0.55s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* ---------- Staggered Card Entrance ---------- */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.w-card.is-entering {
+  animation: cardEnter 0.52s var(--ease-decelerate) both;
+  animation-delay: calc(var(--stagger, 0) * 70ms);
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Refresh Icon Spin ---------- */
+@keyframes spin360 {
+  to { transform: rotate(360deg); }
+}
+
+.is-spinning {
+  animation: spin360 0.85s linear infinite;
+}
+
+/* ---------- Skeleton Shimmer Loaders ---------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--skeleton-base);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--skeleton-shine),
+    transparent
+  );
+  animation: skeletonShimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes skeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skel-temp { width: 140px; height: 56px; border-radius: 16px; }
+.skel-line { width: 180px; height: 18px; margin-top: 8px; }
+.skel-line-sm { width: 120px; height: 14px; margin-top: 6px; }
+.skel-icon { width: 92px; height: 92px; border-radius: 50%; }
+.skel-tile { height: 78px; border-radius: var(--radius-md); }
+.skel-hour { flex: 0 0 82px; height: 118px; border-radius: var(--radius-lg); }
+.skel-arc { width: 100%; height: 130px; border-radius: var(--radius-lg); }
+.skel-row { width: 100%; height: 48px; border-radius: var(--radius-md); }
+
+/* ---------- Animated SVG Weather Icons ---------- */
+.wx-icon .sun-rays {
+  transform-origin: 32px 32px;
+  animation: wxSpinSlow 18s linear infinite;
+}
+
+.wx-icon .sun-rays-small {
+  transform-origin: 24px 24px;
+  animation: wxSpinSlow 18s linear infinite;
+}
+
+@keyframes wxSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.wx-icon .cloud-drift {
+  animation: wxFloatX 5.4s ease-in-out infinite;
+}
+
+.wx-icon .cloud-drift-slow {
+  animation: wxFloatX 7.2s ease-in-out infinite reverse;
+}
+
+@keyframes wxFloatX {
+  0%, 100% { transform: translateX(-1.8px); }
+  50% { transform: translateX(1.8px); }
+}
+
+.wx-icon .moon-float {
+  transform-origin: 32px 32px;
+  animation: wxBob 5s ease-in-out infinite;
+}
+
+@keyframes wxBob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-2px) rotate(3deg); }
+}
+
+.wx-icon .star-twinkle {
+  animation: wxTwinkle 2.4s ease-in-out infinite;
+}
+.wx-icon .star-twinkle.d2 { animation-delay: 0.9s; }
+.wx-icon .star-twinkle.d3 { animation-delay: 1.5s; }
+
+@keyframes wxTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.wx-icon .rain-drop {
+  animation: wxRainFall 1.15s linear infinite;
+}
+.wx-icon .rain-drop.d2 { animation-delay: 0.35s; }
+.wx-icon .rain-drop.d3 { animation-delay: 0.7s; }
+
+@keyframes wxRainFall {
+  0% { transform: translate(0, -3px); opacity: 0; }
+  25% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(-3px, 9px); opacity: 0; }
+}
+
+.wx-icon .snow-flake {
+  animation: wxSnowFall 2.4s ease-in-out infinite;
+}
+.wx-icon .snow-flake.d2 { animation-delay: 0.8s; }
+.wx-icon .snow-flake.d3 { animation-delay: 1.5s; }
+
+@keyframes wxSnowFall {
+  0% { transform: translate(0, -3px); opacity: 0; }
+  30% { opacity: 1; }
+  65% { transform: translate(2.5px, 4px); opacity: 1; }
+  100% { transform: translate(-1.5px, 10px); opacity: 0; }
+}
+
+.wx-icon .bolt-flash {
+  animation: wxBolt 3.2s ease-in-out infinite;
+}
+
+@keyframes wxBolt {
+  0%, 68%, 76%, 100% { opacity: 0.35; }
+  70%, 74% { opacity: 1; filter: drop-shadow(0 0 4px #fde047); }
+  82% { opacity: 0.95; }
+  86% { opacity: 0.4; }
+}
+
+.wx-icon .fog-line {
+  animation: wxFogSlide 4.6s ease-in-out infinite;
+}
+.wx-icon .fog-line.d2 { animation-delay: 1.2s; }
+
+@keyframes wxFogSlide {
+  0%, 100% { transform: translateX(-2px); opacity: 0.65; }
+  50% { transform: translateX(2px); opacity: 1; }
+}
+
+/* ---------- Animation Intensity: LOW ---------- */
+html[data-anim="low"] .wx-icon .sun-rays,
+html[data-anim="low"] .wx-icon .sun-rays-small {
+  animation-duration: 36s;
+}
+html[data-anim="low"] .w-card.is-entering {
+  animation-duration: 0.25s;
+  animation-delay: 0ms;
+}
+html[data-anim="low"] .digit-track.is-rolling {
+  transition-duration: 0.22s;
+}
+html[data-anim="low"] .clock-colon {
+  animation: none;
+}
+
+/* ---------- Animation Intensity: OFF ---------- */
+html[data-anim="off"] .digit-track.is-rolling {
+  transition: none !important;
+}
+html[data-anim="off"] .clock-colon,
+html[data-anim="off"] .w-card.is-entering,
+html[data-anim="off"] .search-panel,
+html[data-anim="off"] .status-banner,
+html[data-anim="off"] .drawer-scrim,
+html[data-anim="off"] .settings-drawer,
+html[data-anim="off"] .skeleton::after,
+html[data-anim="off"] .wx-icon * {
+  animation: none !important;
+}
+html[data-anim="off"] .w-card:hover,
+html[data-anim="off"] .metric-tile:hover,
+html[data-anim="off"] .hour-item:hover,
+html[data-anim="off"] .icon-btn:hover,
+html[data-anim="off"] .location-chip:hover {
+  transform: none !important;
+}
+html[data-anim="off"] .ripple-ink {
+  display: none !important;
+}
+
+/* ---------- System Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .digit-track.is-rolling {
+    transition: none !important;
+  }
+  .clock-colon,
+  .w-card.is-entering,
+  .search-panel,
+  .status-banner,
+  .drawer-scrim,
+  .settings-drawer,
+  .skeleton::after,
+  .wx-icon * {
+    animation: none !important;
+  }
+  .w-card:hover,
+  .metric-tile:hover,
+  .hour-item:hover,
+  .icon-btn:hover,
+  .location-chip:hover {
+    transform: none !important;
+  }
+  .sky-gradient {
+    transition: none !important;
+  }
+}
+
+/* Pause decorative animations when tab is hidden */
+html.is-hidden .wx-icon *,
+html.is-hidden .clock-colon,
+html.is-hidden .skeleton::after {
+  animation-play-state: paused !important;
+}
